@@ -1,0 +1,106 @@
+Lean (version 4.26.0, x86_64-unknown-linux-gnu, commit d8204c9fd894f91bbb2cdfec5912ec8196fd8562, Release)
+Lake version 5.0.0-src+d8204c9 (Lean version 4.26.0)
+ℹ [2364/2365] Built Quartets (23s)
+info: Quartets.lean:1336:0: 'Quartet.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1337:0: 'Quartet.realizes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1338:0: 'Quartet.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1340:0: Quartet.general (k : ℕ) (hk : 2 ≤ k) :
+  Fintype.card (Quartet.IX (Quartet.R k) (Quartet.C k)) = 4 * k - 1 ∧
+    Quartet.Connected (Quartet.R k) (Quartet.C k) ∧
+      (∃ U, Quartet.Realizes U) ∧
+        (∀ (I : Finset (Quartet.R k)),
+            I.Nonempty →
+              (∃ U, Quartet.Cell I U ∧ Quartet.Clean I U) ∧
+                IsOpen {U | Quartet.Clean I ↑U} ∧ Dense {U | Quartet.Clean I ↑U}) ∧
+          (∀ (L : Finset (Quartet.Rect k)),
+              Quartet.Covers L ↔ (∀ q ∈ L, Quartet.Supported q) ∧ ∃ f, Quartet.pick f ⊆ L) ∧
+            IsLeast {n | ∃ L, Quartet.Covers L ∧ #L = n} k ∧
+              #(Quartet.winning k) = (4 * k - 2) ^ k ∧
+                IsLeast {n | ∃ U, Quartet.Realizes U ∧ #(Quartet.successes U) = n} (4 * k - 2) ∧
+                  IsGreatest {v | ∃ p, Quartet.Blind p ∧ Quartet.guarantees p v} (1 / ↑k)
+info: Quartets.lean:1341:0: 'Quartet.some_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1342:0: 'Quartet.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1343:0: 'Quartet.secondary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1344:0: 'Quartet.phase_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1345:0: 'Quartet.stuck_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1346:0: 'Quartet.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1347:0: 'Quartet.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1348:0: 'Quartet.open_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1349:0: 'Quartet.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1350:0: 'Quartet.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1351:0: 'Quartet.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1352:0: 'Quartet.lists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1353:0: 'Quartet.lists_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1354:0: 'Quartet.hits_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1355:0: 'Quartet.maximin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Quartets.lean:1406:0: Quartet.observation_bound {k : ℕ} (hk : 2 ≤ k) (skip : Quartet.R k) :
+  Fintype.card (Quartet.Slots skip) = 3 * (k - 1) ∧
+    ∀ (U : Quartet.Family k),
+      Quartet.Realizes U → Quartet.group (Quartet.chooseGroup skip (Quartet.readings skip U)) ⊆ Quartet.successes U
+info: Quartets.lean:1407:0: 'Quartet.observation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2365 jobs).
+'Crosscheck.orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.maskSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartet.general (k : ℕ) (hk : 2 ≤ k) :
+  Fintype.card (IX (R k) (C k)) = 4 * k - 1 ∧
+    Connected (R k) (C k) ∧
+      (∃ U, Realizes U) ∧
+        (∀ (I : Finset (R k)),
+            I.Nonempty → (∃ U, Cell I U ∧ Clean I U) ∧ IsOpen {U | Clean I ↑U} ∧ Dense {U | Clean I ↑U}) ∧
+          (∀ (L : Finset (Rect k)), Covers L ↔ (∀ q ∈ L, Supported q) ∧ ∃ f, pick f ⊆ L) ∧
+            IsLeast {n | ∃ L, Covers L ∧ #L = n} k ∧
+              #(winning k) = (4 * k - 2) ^ k ∧
+                IsLeast {n | ∃ U, Realizes U ∧ #(successes U) = n} (4 * k - 2) ∧
+                  IsGreatest {v | ∃ p, Blind p ∧ guarantees p v} (1 / ↑k)
+def Quartet.Mask : {G D : Type} → IX G D → IX G D → Prop :=
+fun {G D} i j =>
+  match i, j with
+  | Sum.inl (g, b), Sum.inl (h, a) => g = h ∧ (b = true ∨ a = false)
+  | x, x_1 => True
+def Quartet.W : {G D : Type} → Mat G D → IX G D → IX G D → IX G D → IX G D → ℂ :=
+fun {G D} U r s i j => (starRingEnd ℂ) (U r i) * U r j * U s i * (starRingEnd ℂ) (U s j)
+def Quartet.Neg : ℂ → Prop :=
+fun z => z.im = 0 ∧ z.re < 0
+def Quartet.Hit : {G D : Type} → Mat G D → IX G D → IX G D → IX G D → IX G D → Prop :=
+fun {G D} U r s i j => r ≠ s ∧ i ≠ j ∧ Quartet.Neg (W U r s i j)
+def Quartet.Hits : {G D : Type} → [DecidableEq G] → [DecidableEq D] → Mat G D → Square G D → Prop :=
+fun {G D} [DecidableEq G] [DecidableEq D] U q => ∃ r s i j, q = rect r s i j ∧ Hit U r s i j
+def Quartet.Covers : {G D : Type} →
+  [Fintype G] → [Fintype D] → [DecidableEq G] → [DecidableEq D] → Finset (Square G D) → Prop :=
+fun {G D} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] L =>
+  (∀ q ∈ L, Supported q) ∧ ∀ (U : Mat G D), Realizes U → ∃ q ∈ L, Hits U q
+def Quartet.Clean : {G D : Type} → [DecidableEq G] → [DecidableEq D] → Finset G → Mat G D → Prop :=
+fun {G D} [DecidableEq G] [DecidableEq D] I U => ∀ (q : Square G D), Hits U q ↔ Expected I q
+def Quartet.On : {G D : Type} → Finset G → Mat G D → Prop :=
+fun {G D} I U => ∀ (g : G), Delta U g = 0 ↔ g ∈ I
+Quartet.realizes_iff {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (U : Mat G D) :
+  Realizes U ↔ Matrix.of U ∈ Matrix.unitaryGroup (IX G D) ℂ ∧ ∀ (r i : IX G D), U r i ≠ 0 ↔ Mask r i
+Quartet.open_dense {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (k : 2 ≤ Fintype.card G)
+  (d : 3 ≤ Fintype.card D) (I : Finset G) :
+  have good := {U | Clean I ↑U};
+  IsOpen good ∧ Dense good
+Quartet.improve {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] {U : Mat G D}
+  (k : 2 ≤ Fintype.card G) (d : 3 ≤ Fintype.card D) {I : Finset G} (h : Cell I U) {O : Set (Mat G D)} (o : IsOpen O)
+  (m : U ∈ O) : ∃ V ∈ O, Cell I V ∧ Clean I V ∧ Same U V
+Quartet.isolate {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (I : Finset G)
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) (ne : I.Nonempty) :
+  ∃ U, Cell I U ∧ Clean I U
+Quartet.covers_iff {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D]
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) (L : Finset (Square G D)) :
+  Covers L ↔ (∀ q ∈ L, Supported q) ∧ ∃ f, pick f ⊆ L
+Quartet.maximin {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D]
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) :
+  IsGreatest {v | ∃ p, Blind p ∧ guarantees p v} (1 / ↑(Fintype.card G))
+def Quartet.readings : {k : ℕ} → (skip : R k) → Family k → Slots skip → ℝ :=
+fun {k} skip U s => ![‖al U ↑s.2‖ ^ 2, ‖be U ↑s.2‖ ^ 2, ‖ga U ↑s.2‖ ^ 2] s.1
+def Quartet.chooseGroup : {k : ℕ} → (skip : R k) → (Slots skip → ℝ) → R k :=
+fun {k} skip p => if e : ∃ g, isZero p g then ↑(Classical.choose e) else skip
+Quartet.observation_bound {k : ℕ} (hk : 2 ≤ k) (skip : R k) :
+  Fintype.card (Slots skip) = 3 * (k - 1) ∧
+    ∀ (U : Family k), Realizes U → group (chooseGroup skip (readings skip U)) ⊆ successes U
+Lean 4.26.0 | .lake/build/lib/lean/Quartets.olean
+Replayed 290 constants, including 210 theorem declarations (including generated auxiliaries).
+Axiom dependencies of all local declarations: #[propext, Quot.sound, Classical.choice]
+PASS: kernel replay, required declarations and axiom audit
