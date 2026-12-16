@@ -1,0 +1,423 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=6.40in,textheight=9.00in,top=1.01in,headheight=16pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath}
+\usepackage{microtype,booktabs,enumitem,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153950}
+\definecolor{teal}{HTML}{006A65}
+\definecolor{link}{HTML}{18586D}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Selecting negative real quartets in unitary matrices},
+ pdfauthor={Project direction by Benjamin A. Soldate. Mathematics and formalization by ChatGPT and Codex.},
+ pdfsubject={General selection theorem and complex rotation proof for independent review, v1.0.0}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries UNITARY ZERO PATTERNS\quad / \quad GENERAL THEOREM}
+\fancyhead[R]{\small\color{navy}15 December 2026\enspace$\cdot$\enspace v1.0.0}
+\fancyfoot[L]{\small\color{navy}AI-generated mathematics\enspace$\cdot$\enspace Published for review}
+\fancyfoot[R]{\small\color{navy}\thepage\enspace/\enspace\pageref*{last}}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.05em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathrm U}
+\newcommand{\real}{\mathcal U}
+\newcommand{\sq}{\mathcal Q}
+\newcommand{\hit}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\pat}{P^{(k)}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\code}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\heading}[1]{\par\addvspace{5pt}{\large\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\major}[2]{\refstepcounter{section}\pdfbookmark[1]{#1}{page#2}%
+  {\fontsize{18}{21}\selectfont\color{navy}\bfseries\thesection\quad #1\par}\nobreak}
+\newcommand{\subhead}[1]{\par\addvspace{5pt}\textbf{\color{teal}#1}\enspace}
+\newcommand{\codeurl}[2]{\href{https://github.com/BenBass91/seven-quartets/blob/v1.0.0/General/Quartets.lean\#L#1}{\code{#2}}}
+\begin{document}
+\refstepcounter{section}
+\pdfbookmark[1]{The selection theorem}{page1}
+{\fontsize{20}{23}\selectfont\bfseries\color{navy}Selecting negative real quartets in unitary matrices\par}
+{\color{teal}Benjamin A. Soldate, project direction\enspace$\cdot$\enspace ChatGPT and Codex, mathematics and Lean proof\par}
+
+How many rectangles must one choose from the zero pattern of a unitary matrix to
+guarantee an exact phase opposition on at least one of them? This number can be
+arbitrarily large, even when every realization has many such oppositions.
+
+\heading{The selection problem}
+An \emph{exact realization} of a binary pattern $P$ is a complex unitary matrix $U$ with
+$U_{ri}\ne0$ if and only if $P_{ri}=1$. Write $\real(P)$ for all such matrices.
+A supported square $Q=(r,s\,;\,i,j)$ uses distinct rows and distinct columns, with
+all four corners present. Count each pair as unordered. Put
+\[
+ W_U(Q)=\conj{U_{ri}}U_{rj}U_{si}\conj{U_{sj}},\qquad
+ \hit(U)=\{Q\in\sq(P)\mid W_U(Q)\in\R_{<0}\},
+\]
+where $\sq(P)$ is the set of supported squares. A \emph{hit} is a square in $\hit(U)$ and requires zero imaginary
+part. It occurs exactly when the two diagonal products differ in phase by $\pi$.
+Reversing either pair conjugates $W_U(Q)$ and preserves this test.
+A \emph{guaranteeing list} is a fixed set $L\subseteq\sq(P)$ that meets $\hit(U)$
+for every $U\in\real(P)$.
+
+\heading{A connected family of order \boldmath$4k-1$}
+Fix $k\ge2$ and set $d=2k-1$. The first $d$ columns form the \emph{core}.
+The \emph{tail} columns are $p_1,\ldots,p_k,q_1,\ldots,q_k$, in that order.
+Label the rows $a_1,\ldots,a_k,b_1,\ldots,b_k,c_1,\ldots,c_d$ and write $J_{u,v}$ for the all-ones matrix of size $u\times v$. Define
+\begin{equation}\label{eq:family}
+  \pat=
+  \begin{pmatrix}
+       J_{k,d} & I_k & 0\\
+       J_{k,d} & I_k & I_k\\
+       J_{d,d} & J_{d,k} & J_{d,k}
+  \end{pmatrix}.
+\end{equation}
+Every row meets every core column and each $c_\ell$ meets every column.
+The bipartite support graph is connected. Any two rows share at least $d$ columns, and any two columns share at least $d$ rows.
+For $1\le g\le k$ define a group of $2d$ squares by
+\begin{equation}\label{eq:groups}
+  \G_g=\{(a_g,b_g\,;\,i,p_g)\mid 1\le i\le d\}
+  \ \cup\
+  \{(b_g,c_\ell\,;\,p_g,q_g)\mid 1\le\ell\le d\}.
+\end{equation}
+These $k$ groups are disjoint.
+
+\begin{theorem}[Selection]\label{thm:main}
+For every integer $k\ge2$ the following hold.
+\begin{enumerate}
+\item Every realization of $\pat$ has all the hits in at least one group $\G_g$.
+For each $g$ there exists a realization whose entire hit set is $\G_g$.
+\item A list guarantees a hit exactly when it meets every group.
+The shortest lists have size $k$ and there are $(4k-2)^k$ of them.
+The minimum of $|\hit(U)|$ over all realizations is $4k-2$.
+\end{enumerate}
+\end{theorem}
+
+For $k=2$ the minimum is six hits and there are $36$ shortest lists. For $k=3$ the
+order is eleven, the minimum is ten hits, and there are $1{,}000$ shortest lists of three.
+
+\subhead{How the proof works.} Dimension forces a group of hits (page 2).
+The converse requires a separate construction for each group. We realize the
+desired row dependences (page 3), then use complex rotations to remove all
+other hits at once (page 4). Page 5 maps the argument to the Lean declarations.
+
+\newpage
+\major{Why an entire group must work}{2}
+Let $U$ realize~\eqref{eq:family}. With the inner product conjugate-linear in
+the first variable, denote the restrictions of rows $a_g,b_g$ to the core by
+$A_g,B_g\in\C^d$. Set
+\[
+    \ind(U)=\{g\mid \dim\operatorname{span}(A_g,B_g)=1\}.
+\]
+Write $\alpha_g=U_{a_gp_g}$, $\beta_g=U_{b_gp_g}$ and $\gamma_g=U_{b_gq_g}$.
+Lemma~\ref{lem:seeds} below proves feasibility.
+
+\begin{lemma}\label{lem:line}
+The set $\ind(U)$ is nonempty and
+$\bigcup_{g\in\ind(U)}\G_g\subseteq\hit(U)$.
+\end{lemma}
+\begin{proof}
+Rows from distinct pairs have no common position outside the core.
+Hence the $k$ spaces $\operatorname{span}(A_g,B_g)$ are mutually orthogonal.
+All have dimension at least one. If all had dimension two, their sum would
+have dimension $2k>d$.
+
+Fix $g\in\ind(U)$ and suppress $g$. On the core and the two columns $p,q$,
+the two rows have the form
+\[
+ \begin{pmatrix} A & \alpha & 0 \\ \lambda A & \beta & \gamma \end{pmatrix},
+ \qquad s=\norm{A}^2>0.
+\]
+All of $\lambda,\alpha,\beta,\gamma$ are nonzero. Orthogonality and
+normalization give $\conj\alpha\beta=-\lambda s$ and $s+|\alpha|^2=1$.
+For each core column $i$ this yields
+\[
+ W_U(a,b\,;\,i,p)
+   =\conj{A_i}\alpha\lambda A_i\conj\beta
+   =-|\lambda|^2|A_i|^2s<0 .
+\]
+Subtract $\lambda$ times row $a$ from row $b$. Only the two entries
+$\beta-\lambda\alpha=\beta/s$ and $\gamma$ remain.
+If $x,y$ are the entries of a bottom row $c_\ell$ in columns $p,q$,
+orthogonality to this difference gives
+$\conj\beta x+s\conj\gamma y=0$. Consequently
+\[
+ W_U(b,c_\ell\,;\,p,q)=\conj\beta\gamma x\conj y
+                   =-s|\gamma|^2|y|^2<0 .
+\]
+This accounts for the second half of the group.
+\end{proof}
+
+\begin{proposition}[Selection from exact probabilities]\label{prop:selector}
+Write $x_g=|U_{a_gp_g}|^2$, $y_g=|U_{b_gp_g}|^2$ and
+$z_g=|U_{b_gq_g}|^2$. Then
+\begin{equation}\label{eq:selector}
+ g\in\ind(U)\quad\Longleftrightarrow\quad
+ \Delta_g\coloneqq(1-x_g)(1-z_g)-y_g=0.
+\end{equation}
+One can select a successful group using at most $3(k-1)$ exact entry
+probabilities.
+\end{proposition}
+\begin{proof}
+The determinant of the Gram matrix of $A_g,B_g$ equals
+$(1-x_g)(1-y_g-z_g)-x_gy_g=\Delta_g$, since the only shared
+noncore column is $p_g$. Both vectors are nonzero. The determinant
+vanishes precisely for a dependent pair. Check any $k-1$ pairs in turn,
+stopping at a zero. If all tests are positive, Lemma~\ref{lem:line}
+forces the remaining pair to be dependent.
+\end{proof}
+
+\heading{The dimension obstruction as a rank bound}
+Order the top rows by pairs and bring the tail columns first, also
+in pairs. The resulting principal block and its defect are
+\[
+ T=\bigoplus_{g=1}^k T_g,\qquad
+ T_g=\begin{pmatrix}\alpha_g&0\\\beta_g&\gamma_g\end{pmatrix},
+ \qquad I_{2k}-TT^*=CC^* ,
+\]
+where $C$ contains the top rows restricted to the core. Thus
+$\rank(I_{2k}-TT^*)\le 2k-1$, and
+\begin{equation}\label{eq:defect}
+ 0=\det(I_{2k}-TT^*)=\prod_{g=1}^k\det(I_2-T_gT_g^*)
+                     =\prod_{g=1}^k\Delta_g .
+\end{equation}
+This is the necessary rank bound in the unitary completion problem
+\href{https://acta.bibl.u-szeged.hu/14862/1/math_044_fasc_003_004_345-357.pdf\#page=5}{studied by Thompson and Kuo} (1982, Theorem~2, exponent one).
+The argument above proves it directly. It remains to realize the entire prescribed
+support and control the other quartets without changing $T$.
+
+\newpage
+\major{Rotations that fix the tail block}{3}
+\begingroup
+\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Fixing the top tail block $T(U)$ fixes $\ind(U)$ by~\eqref{eq:selector}. For distinct core columns $i,h$, use
+\begin{equation}\label{eq:rotation}
+ (U_i,U_h)\longmapsto
+ \frac{1}{\sqrt{1+|z|^2}}\bigl(U_i+zU_h,\ U_h-\conj z U_i\bigr),
+ \qquad z\in\C .
+\end{equation}
+This unitary change and its analogue for two bottom rows preserve $T(U)$,
+which contains every prescribed zero. All existing nonzeros persist for small $|z|$.
+
+\begin{lemma}[Local minor test]\label{lem:minor}
+Let $Q=(r,s\,;\,i,j)$ be supported in $U\in\real(\pat)$, with $i$ a core column.
+For any core column $h\ne i,j$, if the quartet stays real for all sufficiently
+small complex $z$ in~\eqref{eq:rotation}, then $U_{ri}U_{sh}=U_{rh}U_{si}$.
+\end{lemma}
+\begin{proof}
+Write $(x,y)$ and $(u,v)$ for the entries of rows $r,s$ in columns $i,h$ respectively.
+With $C=U_{rj}\conj{U_{sj}}$, the rotated quartet times $1+|z|^2$ is
+\[
+ F(z)=\conj{x+zu}(y+zv)C,\qquad
+ \frac{F(z)-F(-z)}2=zA+\conj z B,\quad A=\conj x vC,\quad B=\conj u yC .
+\]
+With $z=t$ and $z=\mathrm{i}t$ for small $t>0$, reality of $F(\pm z)$ makes $A+B$ and $\mathrm i(A-B)$ real,
+so $A=\conj B$. Thus $\conj x v C=u\conj y\conj C$. Reality at $0$ gives
+$\conj x y C=x\conj y\conj C$. Multiply these identities by $x$ and $u$
+respectively and subtract. Since $\conj x C\ne0$, we get $xv=uy$.
+\end{proof}
+
+\subhead{Row--column symmetry.}
+Put $\sigma(a_g)=q_g$, $\sigma(b_g)=p_g$ and $\sigma(c_\ell)=\ell$. Set
+\begin{equation}\label{eq:dual}
+ U^\vee_{ri}=U_{\sigma^{-1}(i),\sigma(r)},\qquad
+ Q^\vee=(\sigma^{-1}(i),\sigma^{-1}(j)\,;\,\sigma(r),\sigma(s)).
+\end{equation}
+This involution preserves the pattern and exchanges core columns with bottom
+rows. It swaps $\alpha_g$ and $\gamma_g$ and fixes $\beta_g$, preserving $\Delta_g$.
+It exchanges the halves of $\G_g$ and gives $W_{U^\vee}(Q^\vee)=W_U(Q)$.
+
+\begin{lemma}[Realizations]\label{lem:seeds}
+Every nonempty subset $I\subseteq\{1,\ldots,k\}$ occurs as $\ind(U)$
+for some $U\in\real(\pat)$.
+\end{lemma}
+\begin{proof}
+Choose distinct coordinate vectors $u_g$ for all $g$ and $w_g$ for
+$g\notin I$ in the core. This uses $2k-|I|\le d$ axes. Write
+$e_{p_g},e_{q_g}$ for the tail coordinate vectors. Define the top rows by
+\begin{align}
+ a_g&=(3u_g+4e_{p_g})/5,\qquad h_g=(4u_g-3e_{p_g})/5,\notag\\
+ b_g&=\begin{cases}
+ (3h_g+4e_{q_g})/5,&g\in I,\\
+ (h_g+2w_g+2e_{q_g})/3,&g\notin I.
+ \end{cases}\label{eq:seed}
+\end{align}
+Pairs use disjoint axes, and $a_g,h_g$ are orthonormal. Thus the top rows are
+orthonormal, with proportional core restrictions precisely for $g\in I$. Complete
+them to a unitary. The top tail block already has the required pattern.
+
+In any unitary with this pattern on the top tail block, every row meets the core.
+For top rows this follows from $\ip{A_g}{B_g}=-\conj{\alpha_g}\beta_g\ne0$.
+If a bottom row missed the core, orthogonality to $a_g$ and then $b_g$ would
+force zeros at $p_g,q_g$ for all $g$, contradicting unit norm. By~\eqref{eq:dual}
+every column meets the bottom rows.
+
+Fill a missing core entry by mixing its column with a core column nonzero in
+that row. For a missing bottom entry in a tail column, mix bottom rows instead.
+Small nonzero parameters preserve all existing nonzeros. Finitely many steps
+give exact support, with $T$ unchanged and hence $\ind(U)=I$.
+\end{proof}
+
+\endgroup
+\newpage
+\pdfbookmark[1]{Isolating a group}{page4}
+{\fontsize{18}{21}\selectfont\color{navy}\bfseries Isolating a group\par}
+\begin{proposition}[Removing additional negative quartets]\label{prop:generic}
+Fix a nonempty index set $I$. Among the realizations of $\pat$ with
+$\ind(U)=I$, the equality
+\begin{equation}\label{eq:exact}
+                  \hit(U)=\bigcup_{g\in I}\G_g
+\end{equation}
+holds on a relatively open dense subset in the Euclidean topology.
+\end{proposition}
+\begin{proof}
+Write $X_I=\{U\in\real(\pat)\mid\ind(U)=I\}$ and
+$\G_I=\bigcup_{g\in I}\G_g$. By Lemma~\ref{lem:line},
+$\G_I\subseteq\hit(U)$ on $X_I$. Fix $U\in X_I$ and consider the
+smaller space
+\[
+ \mathcal F_U=\{V\in\real(\pat)\mid T(V)=T(U)\}\subseteq X_I .
+\]
+Call a square \emph{persistent at $U$} if it belongs to $\hit(V)$
+throughout some relative neighborhood of $U$ in $\mathcal F_U$.
+We claim that every persistent square belongs to $\G_I$.
+
+\subhead{Two core columns.}
+Suppose $Q=(r,s\,;\,i,j)$ persists. Choose a third core column $h$,
+possible since $d\ge3$. Apply Lemma~\ref{lem:minor} first to $i,h$
+with $j$ fixed, then to $j,h$ with $i$ fixed. Reversing the column
+order preserves reality. All core entries are nonzero, so
+\[
+ \frac{U_{si}}{U_{ri}}=\frac{U_{sh}}{U_{rh}}
+                      =\frac{U_{sj}}{U_{rj}} .
+\]
+It follows that $W_U(Q)=|U_{rj}U_{si}|^2>0$, contradicting persistence.
+
+\subhead{One core column.}
+Take $i$ in the core and $j$ in the tail. Varying $h$ over the
+remaining core columns in Lemma~\ref{lem:minor} shows that the two
+rows are proportional on the core. If both are top rows, a shared
+tail column requires the pair $a_g,b_g$ and $j=p_g$. Proportionality
+then gives $g\in I$, as required.
+
+If a top row from pair $g$ and a bottom row $c_\ell$ are proportional
+on the core, choose $f\ne g$. The restriction $A_f$ is orthogonal
+to both core restrictions. Since $a_f$ has just one tail entry,
+orthogonality of the full rows gives
+\[
+        0=\ip{a_f}{c_\ell}
+          =\conj{\alpha_f}\,U_{c_\ell p_f},
+\]
+contrary to exact support. If both rows are bottom rows, the dual
+square uses two core columns. The map~\eqref{eq:dual} is a homeomorphism
+from $\mathcal F_U$ onto $\mathcal F_{U^\vee}$ and preserves the quartet,
+so the first case applies.
+
+\subhead{Two tail columns.}
+No two top rows share two tail columns. Hence at least one row is a
+bottom row, and the dual square has at least one core column.
+The preceding cases put any persistent dual square in $\G_I$.
+Duality preserves this union, proving the claim.
+
+\subhead{Simultaneous avoidance.}
+For $Q\in\sq(\pat)\setminus\G_I$ put
+$O_Q=\{V\in X_I\mid Q\notin\hit(V)\}$. Each $O_Q$ is open in $X_I$
+because $W_V(Q)$ is continuous and nonzero on $X_I$, and $\R_{<0}$
+is closed in $\C\setminus\{0\}$. Also $O_Q\cap\mathcal F_U$ is dense in
+$\mathcal F_U$. Otherwise $Q$ would persist at some $V\in\mathcal F_U$,
+since $\mathcal F_V=\mathcal F_U$. This contradicts the claim.
+
+The finitely many sets $O_Q\cap\mathcal F_U$ therefore have dense
+intersection in $\mathcal F_U$. Every neighborhood of $U$ in $X_I$
+contains a realization satisfying~\eqref{eq:exact}, even with $T$
+unchanged. The equality holds precisely on $\bigcap_Q O_Q$, which
+is open in $X_I$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:line}, a list meeting each $\G_g$ guarantees success.
+For each $g$, take $I=\{g\}$ in Lemma~\ref{lem:seeds} and
+Proposition~\ref{prop:generic}. There is a realization with $\hit(U)=\G_g$,
+so every guaranteeing list must meet this group. The groups are disjoint
+and each has $2d$ members. A minimum list therefore consists of one member
+of each group. Its size is $k$, and there are $(2d)^k$ such lists.
+Every realization has at least $2d$ negative real quartets and the
+singleton examples attain this number.
+\end{proof}
+
+\newpage
+\pdfbookmark[1]{Sharp probability and verification}{page5}
+{\fontsize{18}{21}\selectfont\color{navy}\bfseries One random choice and the Lean verification\par}
+\begin{corollary}[A single random choice]\label{cor:blind}
+If one square is drawn from a distribution fixed before $U$ is known,
+the optimal worst-case probability of success on $\pat$ is $1/k$.
+\end{corollary}
+\begin{proof}
+For any distribution $\mu$, some $\G_g$ has mass at most $1/k$.
+A realization with $\hit(U)=\G_g$ gives the upper bound. Conversely,
+choose one representative of each group and draw uniformly from these
+$k$ squares. At least one always works.
+\end{proof}
+
+\heading{How to check the result}
+The \href{https://github.com/BenBass91/seven-quartets/tree/v1.0.0/General}{source package} contains the proof over Mathlib's complex numbers.
+The main declaration takes an integer parameter $k$ of type $\mathbb N$ and a proof
+of $2\le k$. Existence is part of the conclusion. No table of witnesses is supplied to the proof.
+
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textbf{Mathematical step}&\textbf{Declaration in the Quartet namespace}\\
+\midrule
+Exact unitary support & \codeurl{1244}{realizes\_iff}\\
+Dimension and the two halves of a group & \codeurl{242}{some\_line}, \codeurl{281}{primary}, \codeurl{490}{secondary}\\
+Local rotation and persistent hits & \codeurl{380}{phase\_test}, \codeurl{608}{stuck\_forced}\\
+Density and exact isolation & \codeurl{849}{open\_dense}, \codeurl{983}{isolate}\\
+Characterization and sharp counts & \codeurl{1092}{covers\_iff}, \codeurl{1115}{lists\_count}, \codeurl{1138}{hits\_min}\\
+Random choice and main theorem & \codeurl{1188}{maximin}, \codeurl{1302}{general}\\
+Selection by exact entry probabilities & \codeurl{1379}{observation\_bound}\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{center}
+
+The code indexes from zero and puts the tail columns first. \code{Inspect.lean}
+checks the order-seven permutations, all 49 support bits and specializations at
+$k=2,3$. The project pins Lean 4.26.0 and Mathlib. After installing the pinned
+dependencies as described in the README, run \code{sh check.sh} from \code{General}.
+
+\code{Replay.lean} uses Lean's own kernel to replay the local declarations against
+the imported library. It checks for the main results and rejects axiom dependencies
+outside \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Verification applies to
+the formal statements. Their correspondence to the definitions here remains open
+to review.
+
+\heading{Context and attribution}
+For feasibility of unitary zero patterns see
+\href{https://arxiv.org/abs/0709.3651}{Severini and Sz\"oll\H{o}si (2008)}.
+\href{https://math1um.github.io/Research/r18.pdf\#page=7}{Larson, Lins and Mitchell (2013, Theorem~8 and Corollary~2)}
+use rotations to fill row or column supports. Proposition~\ref{prop:generic} uses
+complex rotations to remove unwanted negative quartets while preserving the
+three nonzero entries of each $T_g$ and the full support.
+
+Benjamin A. Soldate initiated the underlying graph investigation and directed
+the subsequent research and verification. OpenAI ChatGPT and Codex formulated
+the selection problem, developed the family, proofs and formalization, and
+prepared the text and code. Codex developed the local rotation argument.
+\textbf{Published for review.} This work has not yet been reviewed by a qualified human.
+\label{last}
+\end{document}
