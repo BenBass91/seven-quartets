@@ -1,0 +1,15 @@
+diff --git a/Main.lean b/Main.lean
+index 830d63a..4df42f0 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -292,9 +292,7 @@ unsafe def replayFromImports (module : Name) (verbose := false) (compare := fals
+   let mut newConstants := {}
+   for name in mod.constNames, ci in mod.constants do
+     newConstants := newConstants.insert name ci
+-  let (n, env') ← replay { newConstants, verbose, compare } env
+-  (Environment.ofKernelEnv env').freeRegions
+-  parts.forM fun (_, region) => region.free
++  let (n, _) ← replay { newConstants, verbose, compare } env
+   pure n
+ 
+ unsafe def replayFromFresh (module : Name)

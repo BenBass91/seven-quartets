@@ -1,0 +1,1 @@
+Stock Lean4Lean 0d6dfc0e13426ec9ec98ac2cd178b86edfe9bea9, Quartets, module-only replay, LEAN_NUM_THREADS=1 and verbose logging. Process reported a segmentation fault (status 139). This is the failed attempt. The available log stops before a successful exit. See lean/cleanup.patch and evidence/formal/lean4lean-Quartets.log for the separate patched run.

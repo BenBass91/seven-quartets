@@ -1,0 +1,7 @@
+k=2, I={1}. All products and thresholds evaluated with integer arithmetic.
+Before: exact hits 98     After: exact hits 6
+After: Re < 0 and |Im| <= 10^-12 gives 98 of which 92 are false positives.
+The six exact hits, 1-based paper order (r,s,i,j): [(1, 3, 1, 4), (1, 3, 2, 4), (1, 3, 3, 4), (3, 5, 4, 6), (3, 6, 4, 6), (3, 7, 4, 6)]
+PASS rejected perturb entry on unit norm
+PASS rejected swap dependent index on rank or selector
+PASS rejected swap top rows on support

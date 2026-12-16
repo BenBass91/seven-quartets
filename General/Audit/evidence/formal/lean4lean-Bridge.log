@@ -1,0 +1,24 @@
+replaying Bridge
+adding defnDecl Audit.support._sparseCasesOn_1
+adding defnDecl Audit.support.match_1
+adding defnDecl Audit.support
+adding defnDecl Audit.paperSpace
+adding defnDecl Audit.exact
+adding thmDecl Audit.exact_eq
+adding thmDecl _private.Bridge.0.Audit.support.match_1.eq_4
+adding thmDecl Audit.support_eq
+adding thmDecl Audit.space_eq._simp_1_1
+adding thmDecl Audit.space_eq
+adding thmDecl Audit.proposition33
+adding thmDecl Audit.support.eq_1
+adding thmDecl _private.Bridge.0.Audit.support.match_1.eq_3
+adding defnDecl _private.Bridge.0.Audit.support.match_1.splitter
+adding thmDecl _private.Bridge.0.Audit.support.match_1.eq_1
+adding thmDecl _private.Bridge.0.Audit.support.match_1.eq_2
+adding thmDecl Quartet.Cell.congr_simp
+adding thmDecl Audit.support.eq_4
+adding thmDecl Audit.support.eq_3
+adding thmDecl Audit.fixedBlock._proof_1_1
+adding thmDecl Audit.fixedBlock
+adding thmDecl Audit.support.eq_2
+checked 22 declarations

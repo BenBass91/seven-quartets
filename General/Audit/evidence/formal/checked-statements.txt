@@ -1,0 +1,247 @@
+theorem RankAudit.rank33 :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall (I : Finset (Quartet.R k)),
+  Finset.Nonempty I → And
+    (Exists (fun (U : Quartet.Family k) => And (RankAudit.rankSpace I U) (Audit.exact I U)))
+    (And
+      (IsOpen
+        (setOf
+          (fun (U : Subtype (fun (U : Quartet.Family k) => RankAudit.rankSpace I U)) =>
+          Audit.exact I (Subtype.val U))))
+      (Dense
+        (setOf
+          (fun (U : Subtype (fun (U : Quartet.Family k) => RankAudit.rankSpace I U)) =>
+          Audit.exact I (Subtype.val U)))))) :=
+  _
+
+theorem RankAudit.fixedFiber :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall (I : Finset (Quartet.R k)) (U : Quartet.Family k),
+  RankAudit.rankSpace I U → And
+    (Exists (fun (V : Quartet.Family k) => And (RankAudit.fiber I U V) (Audit.exact I V)))
+    (And
+      (IsOpen
+        (setOf
+          (fun (V : Subtype (fun (V : Quartet.Family k) => RankAudit.fiber I U V)) =>
+          Audit.exact I (Subtype.val V))))
+      (Dense
+        (setOf
+          (fun (V : Subtype (fun (V : Quartet.Family k) => RankAudit.fiber I U V)) =>
+          Audit.exact I (Subtype.val V)))))) :=
+  _
+
+theorem RankAudit.supportMatch :
+  forall {k : Nat} (r : RankAudit.Row k) (j : RankAudit.Col k),
+  Iff (Quartet.Mask (DFunLike.coe (RankAudit.rows k) r) (DFunLike.coe (RankAudit.cols k) j))
+    (RankAudit.paper r j) :=
+  _
+
+theorem RankAudit.rank_iff :
+  forall {D : Type 0} (x y : D → Complex),
+  Ne x (OfNat.ofNat 0) → Iff
+    (Eq
+      (Module.finrank Complex
+        (Subtype
+          (fun (x : D → Complex) =>
+          Membership.mem (Submodule.span Complex (Insert.insert x (Singleton.singleton y))) x)))
+      (OfNat.ofNat 1)) (Quartet.dep x y) :=
+  _
+
+theorem Audit.proposition33 :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall (I : Finset (Quartet.R k)),
+  Finset.Nonempty I → And
+    (Exists (fun (U : Quartet.Family k) => And (Audit.paperSpace I U) (Audit.exact I U)))
+    (And
+      (IsOpen
+        (setOf
+          (fun (U : Subtype (fun (U : Quartet.Family k) => Audit.paperSpace I U)) =>
+          Audit.exact I (Subtype.val U))))
+      (Dense
+        (setOf
+          (fun (U : Subtype (fun (U : Quartet.Family k) => Audit.paperSpace I U)) =>
+          Audit.exact I (Subtype.val U)))))) :=
+  _
+
+theorem Audit.fixedBlock :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall (I : Finset (Quartet.R k)) (U : Quartet.Family k),
+  Audit.paperSpace I U → (forall (O : Set (Quartet.Family k)),
+  IsOpen O → Membership.mem O U → Exists
+    (fun (V : Quartet.Family k) =>
+    And (Membership.mem O V)
+      (And (Audit.paperSpace I V)
+        (And (Audit.exact I V)
+          (forall (g : Quartet.R k) (b : Bool) (f : Quartet.R k) (a : Bool),
+          Eq (V (Quartet.t g b) (Quartet.t f a)) (U (Quartet.t g b) (Quartet.t f a)))))))) :=
+  _
+
+theorem Quartet.general (k : Nat) (hk : LE.le (OfNat.ofNat 2) k) :
+  And
+    (Eq (Fintype.card (Quartet.IX (Quartet.R k) (Quartet.C k)))
+      (HSub.hSub (HMul.hMul (OfNat.ofNat 4) k) (OfNat.ofNat 1)))
+    (And (Quartet.Connected (Quartet.R k) (Quartet.C k))
+      (And (Exists (fun (U : Quartet.Family k) => Quartet.Realizes U))
+        (And
+          (forall (I : Finset (Quartet.R k)),
+          Finset.Nonempty I → And
+            (Exists (fun (U : Quartet.Family k) => And (Quartet.Cell I U) (Quartet.Clean I U)))
+            (And
+              (IsOpen
+                (setOf
+                  (fun (U : Subtype (fun (U : Quartet.Family k) => Quartet.Cell I U)) =>
+                  Quartet.Clean I (Subtype.val U))))
+              (Dense
+                (setOf
+                  (fun (U : Subtype (fun (U : Quartet.Family k) => Quartet.Cell I U)) =>
+                  Quartet.Clean I (Subtype.val U))))))
+          (And
+            (forall (L : Finset (Quartet.Rect k)),
+            Iff (Quartet.Covers L)
+              (And (forall (q : Quartet.Rect k), Membership.mem L q → Quartet.Supported q)
+                (Exists
+                  (fun (f : Quartet.R k → Sum (Quartet.C k) (Quartet.C k)) =>
+                  HasSubset.Subset (Quartet.pick f) L))))
+            (And
+              (IsLeast
+                (setOf
+                  (fun (n : Nat) =>
+                  Exists
+                    (fun (L : Finset (Quartet.Rect k)) =>
+                    And (Quartet.Covers L) (Eq (Finset.card L) n)))) k)
+              (And
+                (Eq (Finset.card (Quartet.winning k))
+                  (HPow.hPow (HSub.hSub (HMul.hMul (OfNat.ofNat 4) k) (OfNat.ofNat 2)) k))
+                (And
+                  (IsLeast
+                    (setOf
+                      (fun (n : Nat) =>
+                      Exists
+                        (fun (U : Quartet.Family k) =>
+                        And (Quartet.Realizes U) (Eq (Finset.card (Quartet.successes U)) n))))
+                    (HSub.hSub (HMul.hMul (OfNat.ofNat 4) k) (OfNat.ofNat 2)))
+                  (IsGreatest
+                    (setOf
+                      (fun (v : Real) =>
+                      Exists
+                        (fun (p : Quartet.Rect k → Real) =>
+                        And (Quartet.Blind p) (Quartet.guarantees p v))))
+                    (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast k)))))))))) :=
+  _
+
+theorem Quartet.group_subset :
+  forall {G D : Type 0} [inst._@.Quartets.1325266179._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.1325266179._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.1325266179._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.1325266179._hygCtx._hyg.13 : DecidableEq D],
+  Eq (HAdd.hAdd (Fintype.card D) (OfNat.ofNat 1)) (HMul.hMul (Fintype.card G) (OfNat.ofNat 2)) →
+  (forall {U : Quartet.Mat G D},
+  Quartet.Realizes U → Exists
+    (fun (g : G) => HasSubset.Subset (Quartet.group g) (Quartet.successes U))) :=
+  _
+
+theorem Quartet.alone :
+  forall {G D : Type 0} [inst._@.Quartets.1321021435._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.1321021435._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.1321021435._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.1321021435._hygCtx._hyg.13 : DecidableEq D],
+  Eq (HAdd.hAdd (Fintype.card D) (OfNat.ofNat 1)) (HMul.hMul (Fintype.card G) (OfNat.ofNat 2)) →
+  LE.le (OfNat.ofNat 2) (Fintype.card G) → (forall (g : G),
+  Exists
+    (fun (U : Quartet.Mat G D) =>
+    And (Quartet.Realizes U) (Eq (Quartet.successes U) (Quartet.group g)))) :=
+  _
+
+theorem Quartet.observation_bound :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall (skip : Quartet.R k),
+  And
+    (Eq (Fintype.card (Quartet.Slots skip))
+      (HMul.hMul (OfNat.ofNat 3) (HSub.hSub k (OfNat.ofNat 1))))
+    (forall (U : Quartet.Family k),
+    Quartet.Realizes U → HasSubset.Subset
+      (Quartet.group (Quartet.chooseGroup skip (Quartet.readings skip U)))
+      (Quartet.successes U))) :=
+  _
+
+theorem Quartet.selection :
+  forall {G D : Type 0} [inst._@.Quartets.2882052239._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.2882052239._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.2882052239._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.2882052239._hygCtx._hyg.13 : DecidableEq D] (U : Quartet.Mat G D) (g : G),
+  Quartet.Realizes U → Iff (Quartet.dep (Quartet.A U g) (Quartet.B U g))
+    (Eq
+      (HSub.hSub
+        (HMul.hMul
+          (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Quartet.al U g)) (OfNat.ofNat 2)))
+          (HSub.hSub (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Quartet.ga U g)) (OfNat.ofNat 2))))
+        (HPow.hPow (Norm.norm (Quartet.be U g)) (OfNat.ofNat 2))) (OfNat.ofNat 0)) :=
+  _
+
+theorem Quartet.covers_iff :
+  forall {G D : Type 0} [inst._@.Quartets.494916611._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.494916611._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.494916611._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.494916611._hygCtx._hyg.13 : DecidableEq D],
+  Eq (HAdd.hAdd (Fintype.card D) (OfNat.ofNat 1)) (HMul.hMul (Fintype.card G) (OfNat.ofNat 2)) →
+  LE.le (OfNat.ofNat 2) (Fintype.card G) → (forall (L : Finset (Quartet.Square G D)),
+  Iff (Quartet.Covers L)
+    (And (forall (q : Quartet.Square G D), Membership.mem L q → Quartet.Supported q)
+      (Exists (fun (f : G → Sum D D) => HasSubset.Subset (Quartet.pick f) L)))) :=
+  _
+
+theorem Quartet.maximin :
+  forall {G D : Type 0} [inst._@.Quartets.3736233977._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.3736233977._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.3736233977._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.3736233977._hygCtx._hyg.13 : DecidableEq D],
+  Eq (HAdd.hAdd (Fintype.card D) (OfNat.ofNat 1)) (HMul.hMul (Fintype.card G) (OfNat.ofNat 2)) →
+  LE.le (OfNat.ofNat 2) (Fintype.card G) → IsGreatest
+    (setOf
+      (fun (v : Real) =>
+      Exists
+        (fun (p : Quartet.Square G D → Real) => And (Quartet.Blind p) (Quartet.guarantees p v))))
+    (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (Fintype.card G))) :=
+  _
+
+theorem Quartet.realizes_iff :
+  forall {G D : Type 0} [inst._@.Quartets.1318147841._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.1318147841._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.1318147841._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.1318147841._hygCtx._hyg.13 : DecidableEq D] (U : Quartet.Mat G D),
+  Iff (Quartet.Realizes U)
+    (And (Membership.mem (Matrix.unitaryGroup (Quartet.IX G D) Complex) (DFunLike.coe Matrix.of U))
+      (forall (r i : Quartet.IX G D), Iff (Ne (U r i) (OfNat.ofNat 0)) (Quartet.Mask r i))) :=
+  _
+
+theorem Quartet.open_dense :
+  forall {G D : Type 0} [inst._@.Quartets.3079482757._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.3079482757._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.3079482757._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.3079482757._hygCtx._hyg.13 : DecidableEq D],
+  LE.le (OfNat.ofNat 2) (Fintype.card G) → LE.le (OfNat.ofNat 3) (Fintype.card D) → (forall (I :
+      Finset G),
+  let good : Set (Subtype (fun (U : Quartet.Mat G D) => Quartet.Cell I U)) :=
+    setOf
+      (fun (U : Subtype (fun (U : Quartet.Mat G D) => Quartet.Cell I U)) =>
+      Quartet.Clean I (Subtype.val U));
+  And (IsOpen good) (Dense good)) :=
+  _
+
+theorem Quartet.isolate :
+  forall {G D : Type 0} [inst._@.Quartets.833704384._hygCtx._hyg.4 : Fintype G]
+    [inst._@.Quartets.833704384._hygCtx._hyg.7 : Fintype D]
+    [inst._@.Quartets.833704384._hygCtx._hyg.10 : DecidableEq G]
+    [inst._@.Quartets.833704384._hygCtx._hyg.13 : DecidableEq D] (I : Finset G),
+  Eq (HAdd.hAdd (Fintype.card D) (OfNat.ofNat 1)) (HMul.hMul (Fintype.card G) (OfNat.ofNat 2)) →
+  LE.le (OfNat.ofNat 2) (Fintype.card G) → Finset.Nonempty I → Exists
+    (fun (U : Quartet.Mat G D) => And (Quartet.Cell I U) (Quartet.Clean I U)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

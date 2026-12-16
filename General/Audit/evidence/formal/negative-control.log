@@ -1,0 +1,8 @@
+Changed only RankAudit.rank33 proof from expression 2700312 to expression 1 (Nat)
+Control exit 101
+
+thread 'thread_2' (191) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+PASS: negative control reached a failed definitional equality check.

@@ -1,0 +1,37 @@
+'Quartet.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.realizes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartet.general (k : ℕ) (hk : 2 ≤ k) :
+  Fintype.card (Quartet.IX (Quartet.R k) (Quartet.C k)) = 4 * k - 1 ∧
+    Quartet.Connected (Quartet.R k) (Quartet.C k) ∧
+      (∃ U, Quartet.Realizes U) ∧
+        (∀ (I : Finset (Quartet.R k)),
+            I.Nonempty →
+              (∃ U, Quartet.Cell I U ∧ Quartet.Clean I U) ∧
+                IsOpen {U | Quartet.Clean I ↑U} ∧ Dense {U | Quartet.Clean I ↑U}) ∧
+          (∀ (L : Finset (Quartet.Rect k)),
+              Quartet.Covers L ↔ (∀ q ∈ L, Quartet.Supported q) ∧ ∃ f, Quartet.pick f ⊆ L) ∧
+            IsLeast {n | ∃ L, Quartet.Covers L ∧ #L = n} k ∧
+              #(Quartet.winning k) = (4 * k - 2) ^ k ∧
+                IsLeast {n | ∃ U, Quartet.Realizes U ∧ #(Quartet.successes U) = n} (4 * k - 2) ∧
+                  IsGreatest {v | ∃ p, Quartet.Blind p ∧ Quartet.guarantees p v} (1 / ↑k)
+'Quartet.some_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.secondary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.phase_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.stuck_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.open_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.lists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.lists_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.hits_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartet.maximin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartet.observation_bound {k : ℕ} (hk : 2 ≤ k) (skip : Quartet.R k) :
+  Fintype.card (Quartet.Slots skip) = 3 * (k - 1) ∧
+    ∀ (U : Quartet.Family k),
+      Quartet.Realizes U → Quartet.group (Quartet.chooseGroup skip (Quartet.readings skip U)) ⊆ Quartet.successes U
+'Quartet.observation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,23 +1,36 @@
-# Proposition 3.3 correspondence check
+# Proposition 3.3 · Verification record
 
-This AI-assisted audit covers [v1.0.0](https://github.com/BenBass91/seven-quartets/tree/94a0cdf5e35540c0782745e3646acb527342f244). It imports the existing proof. Independent human review and the question of novelty remain open.
+[Paper, pp. 3–4](../Theorem.pdf) · [Original proof](../Quartets.lean#L822) · [Additional Lean checks](lean/RankAudit.lean) · [Reproduce the checks](Reproduce.md)
 
-[Bridge.lean](Bridge.lean) restates the support in equation (1.1), proportionality of the two core rows, the strict negative-real test and both families in equation (1.2) of the [manuscript](../Theorem.pdf). It uses the project's index types and Mathlib's unitary group.
+Can a unitary matrix lose all extra negative real quartets under an arbitrarily small change while an entire block remains fixed? For the family in the [paper](../Theorem.tex), the formal answer is yes. The hypothesis is **exact support**. A hit requires a **zero imaginary part** and a **strictly negative real part**.
 
-- `Audit.proposition33` proves existence and relative openness and density of the exact hit-set condition for every nonempty index set and every k ≥ 2.
-- `Audit.fixedBlock` proves that every open neighborhood of a realization contains one with exactly the prescribed hits and the same entire top-tail block.
+**Unverified alternative.** The [proposed Haar argument](unverified/) and its almost-sure claim have no formal verification or independent human review. None of the checks below evaluates that argument. Relative openness and density alone do not imply probability one.
 
-Two interpretation steps remain visible to the reader. Lean orders tail columns before core columns. Every core row is nonzero by exact support, so proportionality here is equivalent to a one-dimensional span.
+## What the formal checks establish
 
-## Reproduce from the repository root
+| Claim | Where to inspect it |
+| --- | --- |
+| The paper’s support, core proportionality, quartet sign and two marked families agree with the formal definitions. | [Bridge.lean](Bridge.lean) |
+| The row and column label maps are bijections for general k. The block-by-block mask matches, and the complex span has dimension one exactly when the two core rows are proportional, given a nonzero first row. | [supportMatch and rank_iff](lean/RankAudit.lean#L38) |
+| For every k ≥ 2 and every nonempty set of dependent pairs, the exact hit set is attained. It occurs on a relatively open dense subset of the corresponding realization space. | [rank33](lean/RankAudit.lean#L89) |
+| Starting with any such realization, fix every entry of its top-tail block. The same exact hit set occurs on a relatively open dense subset of this smaller space. | [fixedFiber](lean/RankAudit.lean#L100) |
 
-Follow the [Lean setup instructions](../README.md) first.
+The two additional Lean files import the original proof. They check the translation of the claims into mathematical definitions. The formalization uses labelled sums for rows and columns, with tail columns first. The paper orders the core first. In the fixed block, only intersections of **top rows and tail columns** stay fixed. Bottom entries in tail columns may change.
 
-```sh
-python3 check.py
-cd General
-sh check.sh
-lake env lean -DwarningAsError=true Audit/Bridge.lean
-```
+## Machine checks
 
-The Linux run passed the [order-seven checks](Order-seven.txt), [build and kernel replay](Linux-replay.txt) and [bridge checks](Bridge-output.txt). The replay uses Lean's own kernel on Quartets.lean. The separate bridge command elaborates both audit theorems and prints their axiom dependencies.
+- **Lean 4.26.0** rebuilt the local sources. The [kernel replay](evidence/formal/kernel.log) reports 290 local constants. The imported libraries form part of this check’s trusted base.
+- **Nanoda**, an external Rust checker, accepted [16 named theorems](lean/checker.json) and their dependencies, [29,196 declarations in total](evidence/formal/nanoda.log). Inspect the [types and three allowed axioms](evidence/formal/checked-statements.txt). A [deliberately invalid proof](evidence/formal/negative-control.log) was rejected. This check depends on faithful export.
+- **Lean4Lean** crashed in the [stock run](evidence/stock-checker/status.txt). A supplementary run succeeded with a [local patch](lean/cleanup.patch) that omits two memory-release calls after replay. This modification applies only to Lean4Lean. The Nanoda run used unmodified sources.
+
+## Exact examples
+
+For every nonempty choice of dependent pairs at orders 7, 11, 15, 19 and 23, the [experiment](exact/stress.py) constructs one real matrix and a nearby complex matrix with the same block. Across [119 pairs](evidence/stress.csv), it checks 2,168,725 supported rectangle positions before and after the change. All 6,256 required occurrences survived. All 1,038,487 additional occurrences disappeared. These are finite examples of the theorem.
+
+For one order-seven example, a tolerance of 10⁻¹² reports **98 hits** where exact arithmetic finds **six**. The [control program](exact/controls.py) reproduces the 92 false positives. A [separate enumeration](exact/printed.py) checks the printed integer matrices, Gram diagonals and order-seven counts against the [short note’s source](../../Seven.tex).
+
+## Scope and provenance
+
+The audit uses [v1.0.0](https://github.com/BenBass91/seven-quartets/tree/94a0cdf5e35540c0782745e3646acb527342f244) and the [first audit commit](https://github.com/BenBass91/seven-quartets/tree/f81908905fc185f77dd78cde8597858a9dbb9f5f/General/Audit). The original [Linux replay](Linux-replay.txt), [bridge output](Bridge-output.txt) and [order-seven output](Order-seven.txt) remain available.
+
+Benjamin A. Soldate initiated and directed the research. ChatGPT and Codex developed the mathematics, formalization and additional checks. Machine checking addresses the formal claims. Human mathematical assessment, novelty and the scope of any applications remain open.

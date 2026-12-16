@@ -1,0 +1,21 @@
+{
+  "export_file_path": "claims.ndjson",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "num_threads": 3,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "stack_size_bytes": 134217728,
+  "unknown_pp_declar_hard_error": true,
+  "pp_declars": [
+    "RankAudit.rank33", "RankAudit.fixedFiber", "RankAudit.supportMatch", "RankAudit.rank_iff",
+    "Audit.proposition33", "Audit.fixedBlock", "Quartet.general", "Quartet.group_subset",
+    "Quartet.alone", "Quartet.observation_bound", "Quartet.selection", "Quartet.covers_iff",
+    "Quartet.maximin", "Quartet.realizes_iff", "Quartet.open_dense", "Quartet.isolate"
+  ],
+  "pp_output_path": "checked-statements.txt",
+  "pp_options": {"proofs": false, "width": 100},
+  "print_axioms": true
+}

@@ -1,0 +1,10 @@
+General file	Git blob SHA-1	Matches GitHub at pinned commit
+Quartets.lean	cae67cce217a5de374bf119a8e402f33ec29657d	true
+Inspect.lean	29e0de5f42ed8a284a3139845ad8aea4f84ffe47	true
+Replay.lean	0ab243861818a6f3c80be1ffbee511cc3f6fd412	true
+Theorem.tex	b09229bc976559c4692ff52ddf03387752dd3d3f	true
+lean-toolchain	e59446d59f6a2bf7f43d60788e2088a603ae6bd4	true
+lake-manifest.json	790e1d5f109d6865512d17d44940c9ec77a164e0	true
+lakefile.toml	48e433f521c375a6d2335901a9ee734aea6f8967	true
+SHA256SUMS	1fef5e9685be0e1ddbb07853d5cd48d0d609af32	true
+Audit/Bridge.lean	b7ff17a54a3b22af0c80bf64762eb037498e9426	true

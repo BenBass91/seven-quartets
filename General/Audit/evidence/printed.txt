@@ -1,0 +1,5 @@
+PASS all 147 integer entries in Seven.tex and witnesses.txt agree.
+PASS both diagonal Gram identities in Seven.tex.
+PASS the two complex examples each give exactly their marked six, seven positive, 170 nonreal.
+PASS each of 183 rectangles is positive under at least one of the 72 real relabellings.
+PASS exactly 36 of 16,653 pairs meet both complex examples. Universal sufficiency uses the full-group proof.

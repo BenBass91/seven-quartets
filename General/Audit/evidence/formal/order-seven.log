@@ -1,0 +1,6 @@
+M negative real quartets out of 183 = 105
+Z negative real quartets out of 183 = 6
+Z swapped negative real quartets out of 183 = 6
+PASS 72 relabellings of M have no common negative rectangle
+PASS each complex witness has 7 positive real and 170 nonreal quartets
+PASS disjoint groups of six, 36 pairs pass both complex witnesses

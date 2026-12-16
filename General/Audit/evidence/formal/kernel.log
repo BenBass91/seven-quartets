@@ -1,0 +1,4 @@
+Lean 4.26.0 | Quartets.olean
+Replayed 290 constants, including 210 theorem declarations (including generated auxiliaries).
+Axiom dependencies of all local declarations: #[propext, Quot.sound, Classical.choice]
+PASS: kernel replay, required declarations and axiom audit

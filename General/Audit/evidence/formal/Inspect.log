@@ -1,0 +1,61 @@
+'Crosscheck.orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.maskSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crosscheck.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartet.general (k : ℕ) (hk : 2 ≤ k) :
+  Fintype.card (IX (R k) (C k)) = 4 * k - 1 ∧
+    Connected (R k) (C k) ∧
+      (∃ U, Realizes U) ∧
+        (∀ (I : Finset (R k)),
+            I.Nonempty → (∃ U, Cell I U ∧ Clean I U) ∧ IsOpen {U | Clean I ↑U} ∧ Dense {U | Clean I ↑U}) ∧
+          (∀ (L : Finset (Rect k)), Covers L ↔ (∀ q ∈ L, Supported q) ∧ ∃ f, pick f ⊆ L) ∧
+            IsLeast {n | ∃ L, Covers L ∧ #L = n} k ∧
+              #(winning k) = (4 * k - 2) ^ k ∧
+                IsLeast {n | ∃ U, Realizes U ∧ #(successes U) = n} (4 * k - 2) ∧
+                  IsGreatest {v | ∃ p, Blind p ∧ guarantees p v} (1 / ↑k)
+def Quartet.Mask : {G D : Type} → IX G D → IX G D → Prop :=
+fun {G D} i j =>
+  match i, j with
+  | Sum.inl (g, b), Sum.inl (h, a) => g = h ∧ (b = true ∨ a = false)
+  | x, x_1 => True
+def Quartet.W : {G D : Type} → Mat G D → IX G D → IX G D → IX G D → IX G D → ℂ :=
+fun {G D} U r s i j => (starRingEnd ℂ) (U r i) * U r j * U s i * (starRingEnd ℂ) (U s j)
+def Quartet.Neg : ℂ → Prop :=
+fun z => z.im = 0 ∧ z.re < 0
+def Quartet.Hit : {G D : Type} → Mat G D → IX G D → IX G D → IX G D → IX G D → Prop :=
+fun {G D} U r s i j => r ≠ s ∧ i ≠ j ∧ Quartet.Neg (W U r s i j)
+def Quartet.Hits : {G D : Type} → [DecidableEq G] → [DecidableEq D] → Mat G D → Square G D → Prop :=
+fun {G D} [DecidableEq G] [DecidableEq D] U q => ∃ r s i j, q = rect r s i j ∧ Hit U r s i j
+def Quartet.Covers : {G D : Type} →
+  [Fintype G] → [Fintype D] → [DecidableEq G] → [DecidableEq D] → Finset (Square G D) → Prop :=
+fun {G D} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] L =>
+  (∀ q ∈ L, Supported q) ∧ ∀ (U : Mat G D), Realizes U → ∃ q ∈ L, Hits U q
+def Quartet.Clean : {G D : Type} → [DecidableEq G] → [DecidableEq D] → Finset G → Mat G D → Prop :=
+fun {G D} [DecidableEq G] [DecidableEq D] I U => ∀ (q : Square G D), Hits U q ↔ Expected I q
+def Quartet.On : {G D : Type} → Finset G → Mat G D → Prop :=
+fun {G D} I U => ∀ (g : G), Delta U g = 0 ↔ g ∈ I
+Quartet.realizes_iff {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (U : Mat G D) :
+  Realizes U ↔ Matrix.of U ∈ Matrix.unitaryGroup (IX G D) ℂ ∧ ∀ (r i : IX G D), U r i ≠ 0 ↔ Mask r i
+Quartet.open_dense {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (k : 2 ≤ Fintype.card G)
+  (d : 3 ≤ Fintype.card D) (I : Finset G) :
+  have good := {U | Clean I ↑U};
+  IsOpen good ∧ Dense good
+Quartet.improve {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] {U : Mat G D}
+  (k : 2 ≤ Fintype.card G) (d : 3 ≤ Fintype.card D) {I : Finset G} (h : Cell I U) {O : Set (Mat G D)} (o : IsOpen O)
+  (m : U ∈ O) : ∃ V ∈ O, Cell I V ∧ Clean I V ∧ Same U V
+Quartet.isolate {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D] (I : Finset G)
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) (ne : I.Nonempty) :
+  ∃ U, Cell I U ∧ Clean I U
+Quartet.covers_iff {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D]
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) (L : Finset (Square G D)) :
+  Covers L ↔ (∀ q ∈ L, Supported q) ∧ ∃ f, pick f ⊆ L
+Quartet.maximin {G D : Type} [Fintype G] [Fintype D] [DecidableEq G] [DecidableEq D]
+  (size : Fintype.card D + 1 = Fintype.card G * 2) (k : 2 ≤ Fintype.card G) :
+  IsGreatest {v | ∃ p, Blind p ∧ guarantees p v} (1 / ↑(Fintype.card G))
+def Quartet.readings : {k : ℕ} → (skip : R k) → Family k → Slots skip → ℝ :=
+fun {k} skip U s => ![‖al U ↑s.2‖ ^ 2, ‖be U ↑s.2‖ ^ 2, ‖ga U ↑s.2‖ ^ 2] s.1
+def Quartet.chooseGroup : {k : ℕ} → (skip : R k) → (Slots skip → ℝ) → R k :=
+fun {k} skip p => if e : ∃ g, isZero p g then ↑(Classical.choose e) else skip
+Quartet.observation_bound {k : ℕ} (hk : 2 ≤ k) (skip : R k) :
+  Fintype.card (Slots skip) = 3 * (k - 1) ∧
+    ∀ (U : Family k), Realizes U → group (chooseGroup skip (readings skip U)) ⊆ successes U

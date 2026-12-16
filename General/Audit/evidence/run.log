@@ -1,0 +1,13 @@
+version exit 0
+order-seven exit 0
+Quartets exit 0
+kernel exit 0
+Inspect exit 0
+Bridge exit 0
+RankAudit exit 0
+nanoda exit 0
+negative-control exit 0
+lean4lean-Quartets exit 0
+lean4lean-Bridge exit 0
+lean4lean-RankAudit exit 0
+All requested steps passed. External checks run: Nanoda Lean4Lean
