@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[textwidth=6.44in,textheight=9.03in,top=.98in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{143650}
+\definecolor{teal}{HTML}{006867}
+\definecolor{tint}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A forced negative quartet with no fixed location},pdfsubject={A seven-by-seven example for independent mathematical review},pdfauthor={Research initiated by Benjamin A. Soldate. Mathematical development by ChatGPT and Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\bfseries UNITARY ZERO PATTERNS\quad / \quad REQUEST FOR REVIEW}
+\fancyhead[R]{\small\color{navy}15 December 2026}
+\fancyfoot[L]{\small\color{navy}Benjamin A. Soldate\enspace$\cdot$\enspace AI-generated mathematics under review}
+\fancyfoot[R]{\small\color{navy}\thepage\ / 2}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\titleline}[1]{{\fontsize{20}{23}\selectfont\bfseries\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}{\large\bfseries\color{navy}#1}\par\nopagebreak}
+\newcommand{\claim}[1]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-14pt\relax}{\color{navy}#1}}\endgroup\par}
+\newcommand{\hit}{\mathcal H}
+\newcommand{\group}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\begin{document}
+\pdfbookmark[1]{The hand proof}{hand}
+\titleline{A forced negative quartet with no fixed location}
+For a $7\times7$ complex unitary $U$, a \emph{rectangle} $(r,s\,;\,i,j)$ uses two distinct rows and two distinct
+columns with all four entries nonzero. Call it a \emph{hit} if
+\[
+ W_U(r,s\,;\,i,j)=\overline{U_{ri}}U_{rj}U_{si}\overline{U_{sj}}\in\RR_{<0}.
+\]
+This requires zero imaginary part. Reversing either pair conjugates $W$, so we count each
+rectangle once. A \emph{realization} is a unitary with zeros exactly where $M$ has zeros.
+The first three columns form the core and the other four form the tail. For $g=1,2$, group
+$g$ consists of rows $a_g,b_g$ and tail columns $p_g,q_g$. The bottom rows are $c_1,c_2,c_3$.
+\[
+\renewcommand{\arraystretch}{.98}
+\begin{array}{c@{\quad}rrr|rrrr}
+ &1&2&3&p_1&p_2&q_1&q_2\\\midrule
+a_1&1&1&1&3&0&0&0\\
+a_2&1&1&-2&0&3&0&0\\
+b_1&1&1&1&-1&0&4&0\\
+b_2&1&-2&1&0&1&0&1\\\midrule
+c_1&2&2&-1&-1&-2&-1&5\\
+c_2&2&-2&-3&1&-2&1&-1\\
+c_3&7&2&3&-4&-1&-4&-5
+\end{array}
+\qquad
+\begin{aligned}
+ MM^{\mathsf T}&=\operatorname{diag}(12,15,20,8,40,24,120),\\
+ U_0&=(MM^{\mathsf T})^{-1/2}M .
+\end{aligned}
+\]
+Thus $U_0$ is a realization. Normalizing rows by positive factors preserves all quartet signs.
+\claim{\textbf{Claim.} For every complex unitary with this support, at least one of
+$(a_1,b_1\,;\,1,p_1)$ and $(a_2,b_2\,;\,1,p_2)$ is a hit. Yet no single supported rectangle
+is a hit for every realization. Thus the shortest list guaranteed to contain a hit has size two.}
+
+\sub{Why the two candidates suffice}
+Let $A_g,B_g\in\CC^3$ be the core restrictions of $a_g,b_g$. Different groups have disjoint
+tail supports, so $\operatorname{span}(A_1,B_1)\perp\operatorname{span}(A_2,B_2)$.
+Both spaces are nonzero. At least one is a line, since $2+2>3$.
+For that $g$, write $B_g=\lambda A_g$ and let $\alpha,\beta$ be the two entries at $p_g$.
+Orthogonality gives $\overline\alpha\beta=-\lambda\|A_g\|^2$, whence for each core $i$,
+\[
+ W_U(a_g,b_g\,;\,i,p_g)=\lambda |(A_g)_i|^2\alpha\overline\beta
+   =-|\lambda|^2 |(A_g)_i|^2\|A_g\|^2<0 .
+\]
+
+\sub{Why no single rectangle suffices}
+Permute the core columns, permute the bottom rows $c_\ell$, and interchange the two group
+labels simultaneously on $a,b,p,q$. These preserve the support. It suffices to move
+any proposed rectangle to a positive product in $M$, then undo the relabelling on $U_0$.
+
+\textbf{Two core columns or two bottom rows.} For fixed rows $r,s$, two of the three
+nonzero real numbers $M_{ri}M_{si}$ on the core have the same sign. Use those two columns.
+For fixed columns, the identical argument uses the three bottom rows.
+
+\textbf{Remaining cases.} Two top rows sharing a tail must be $a_g,b_g$ at $p_g$.
+Use $(a_2,b_2\,;\,1,p_2)$, with product $3$. Two tails sharing a top row must be
+$p_g,q_g$ at $b_g$. Use $(b_2,c_3\,;\,p_2,q_2)$, with product $5$.
+The last case uses one top row, one bottom row, one core and one tail.
+Use group $2$ and $c_3$. The supported tail entries have opposite signs.
+Choose core column $3$ for $a_2$ or $2$ for $b_2$ to get opposite signs there too.
+The product is positive in every case. \hfill$\square$
+
+{\small\color{teal}\textbf{Review request.} Is any supported rectangle missed by this argument?
+Is this result known in another form?}
+
+\newpage
+\pdfbookmark[1]{An optional stronger check}{sharp}
+\titleline{An optional check of the sharp counts}
+The proof on page 1 uses only a Gram matrix and signs for its example. Here is a stronger, independently
+testable assertion for the same support. Write $\hit(U)$ for the set of hits and put
+\[
+ \group_g=\{(a_g,b_g\,;\,i,p_g): i=1,2,3\}
+ \ \cup\ \{(b_g,c_\ell\,;\,p_g,q_g):\ell=1,2,3\}.
+\]
+\claim{\textbf{Claim.} Every realization contains all six hits of at least one group. Each
+group occurs as the entire hit set. The least possible number of hits is six, and precisely
+$36$ unordered pairs of rectangles guarantee a hit.}
+
+\sub{Why a whole group is forced}
+Keep the index $g$ found on page 1. Abbreviate $s=\|A_g\|^2=1-|\alpha|^2>0$
+and $\gamma=U_{b_g q_g}$. Subtract $\lambda$ times row $a_g$ from row $b_g$.
+Only two entries remain, $\beta-\lambda\alpha=\beta/s$ at $p_g$ and $\gamma$ at $q_g$.
+For the entries $x,y$ of any bottom row at those columns, orthogonality to this difference
+gives $\overline\beta x+s\overline\gamma y=0$. Hence
+\[
+ W_U(b_g,c_\ell\,;\,p_g,q_g)=\overline\beta\gamma x\overline y
+                         =-s|\gamma|^2|y|^2<0 .
+\]
+Together with page 1 this proves $\group_g\subseteq\hit(U)$.
+
+\sub{One exact witness and its relabelling}
+Set $Z=X+\ii Y$ with the following rows in the same order as $M$.
+\begingroup
+\setlength{\arraycolsep}{3.2pt}
+\[
+X=\begin{pmatrix}
+1&1&1&1&0&0&0\\
+1&0&-1&0&2&0&0\\
+1&1&1&-3&0&1&0\\
+-2&3&-1&0&-2&0&1\\
+44&191&37&-272&-112&-408&-644\\
+103&-15&-101&13&-116&126&120\\
+-59&36&-10&33&26&74&-40
+\end{pmatrix}
+\quad
+Y=\begin{pmatrix}
+0&0&0&0&0&0&0\\
+0&1&-1&0&0&0&0\\
+0&0&0&0&0&1&0\\
+1&2&-3&0&0&0&-1\\
+-227&256&39&-68&210&-680&196\\
+6&36&8&-50&44&-74&256\\
+-83&42&45&-4&87&58&10
+\end{pmatrix}.
+\]
+\endgroup
+Direct multiplication gives $ZZ^*=\operatorname{diag}(4,8,14,34,1\,375\,640,141\,780,35\,445)$.
+Normalize the rows to obtain $V$. Swapping the group labels gives $V'$.
+The finite check below is the only enumeration needed for the stronger assertion.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Realization & Supported & Negative real & Positive real & Nonreal & Hit set\\
+\midrule
+$V$ & 183 & 6 & 7 & 170 & $\group_1$\\
+$V'$ & 183 & 6 & 7 & 170 & $\group_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce it, loop over the $\binom72^2=441$ pairs of row and column pairs.
+Skip a zero corner. Evaluate the product on the unnormalized entries using integer pairs
+for complex numbers. A hit has imaginary coordinate zero and real coordinate strictly below
+zero. The companion \texttt{check.py} checks the sets exactly.
+
+Any guaranteeing list must meet both disjoint sets, by $V,V'$. Conversely, meeting both
+suffices by the whole-group argument. A minimum list chooses one member from each,
+giving $6\cdot6=36$. This note makes no claim about smaller orders or priority.
+
+{\small\textbf{Context.} For the underlying support problem see
+\href{https://arxiv.org/abs/0709.3651}{Severini and Sz\"oll\H{o}si (2008)}
+and \href{https://math1um.github.io/Research/r18.pdf\#page=7}{Larson, Lins and Mitchell (2013), pp.~317--318}.
+The question here concerns the location of a strictly negative real product across all
+realizations of one feasible pattern.}
+
+{\small\textbf{Provenance.} Benjamin A. Soldate initiated the graph investigation and
+requested this review. OpenAI ChatGPT and Codex developed the selection problem,
+proofs and witnesses. Codex prepared this note and checker. The complex example comes
+from the project's earlier quartet study. Independent human review is sought.}
+\end{document}
